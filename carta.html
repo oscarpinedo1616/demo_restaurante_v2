@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIZEN // INDICE DE MUTACIONES</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a090b;
+            --bg-surface: #121014;
+            --neon-glow: #df1b57;
+            --gold-accent: #e5c158;
+            --text-light: #f3f2f5;
+            --text-muted: #625d6a;
+            --border: #1f1b24;
+            --font-display: 'Cinzel', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            padding: 5rem;
+        }
+
+        header {
+            margin-bottom: 5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+
+        /* FILTROS SENSORIALES */
+        .filter-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .filter-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.6rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-chip.active, .filter-chip:hover {
+            border-color: var(--neon-glow);
+            color: var(--text-light);
+            box-shadow: 0 0 15px rgba(223, 27, 87, 0.2);
+        }
+
+        /* MENÚ ASIMÉTRICO DE PLATOS */
+        .menu-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .dish-node {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 120px 1fr 150px;
+            align-items: center;
+            gap: 2rem;
+            transition: all 0.3s;
+        }
+
+        .dish-node:hover {
+            border-color: rgba(229, 193, 88, 0.3);
+            transform: scale(1.01);
+        }
+
+        .dish-index {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--neon-glow);
+            font-weight: 700;
+        }
+
+        .dish-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dish-desc {
+            color: #9d97a6;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .dish-meta {
+            text-align: right;
+        }
+
+        .dish-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .dish-spec {
+            font-size: 0.65rem;
+            background: rgba(255,255,255,0.03);
+            padding: 0.3rem 0.6rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .back-btn {
+            margin-top: 5rem;
+            display: inline-block;
+            color: var(--text-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border: 1px solid var(--border);
+            padding: 1.2rem 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--text-light);
+            color: var(--bg-dark);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 1.5rem; }
+            .dish-node { grid-template-columns: 1fr; gap: 1rem; text-align: center; }
+            .dish-meta { text-align: center; }
+            header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>_CARTA_DE_MUTACIONES</h1>
+            <p style="color: var(--text-muted); font-size: 0.7rem; margin-top: 0.2rem;">DOSIS GASTRO-SENSORIALES DISPONIBLES</p>
+        </div>
+        <div style="font-size: 0.7rem; color: var(--neon-glow); font-weight: 700;">TEMP // 2026_S2</div>
+    </header>
+
+    <!-- SELECTOR DE INTENSIDAD -->
+    <div class="filter-container">
+        <button class="filter-chip active" onclick="filterSensory('all', this)">Todos los Ensayos</button>
+        <button class="filter-chip" onclick="filterSensory('solido', this)">Impacto Sólido</button>
+        <button class="filter-chip" onclick="filterSensory('liquido', this)">Fusión Líquida</button>
+    </div>
+
+    <div class="menu-layout">
+        
+        <!-- ELEMENTO 1 -->
+        <div class="dish-node" data-cat="solido">
+            <div class="dish-index">// 001</div>
+            <div>
+                <h3 class="dish-title">Atún Rojo Atomizado</h3>
+                <p class="dish-desc">Cortes de lomo de atún balfegó suspendidos en una niebla de nitrógeno de sésamo tostado y crujiente de alga nori deshidratada al vacío.</p>
+            </div>
+            <div class="dish-meta">
+                <span class="dish-price">34€</span>
+                <span class="dish-spec">UMAMI GRADO 5</span>
+            </div>
+        </div>
+
+        <!-- ELEMENTO 2 -->
+        <div class="dish-node" data-cat="liquido">
+            <div class="dish-index">// 002</div>
+            <div>
+                <h3 class="dish-title">Esencia Destilada de Wagyu</h3>
+                <p class="dish-desc">Consomé hiper-filtrado a presión fría durante 48 horas, infusionado con trufa negra de invierno y esferas de yema curada.</p>
+            </div>
+            <div class="dish-meta">
+                <span class="dish-price">28€</span>
+                <span class="dish-spec">EXTRACCIÓN PURA</span>
+            </div>
+        </div>
+
+        <!-- ELEMENTO 3 -->
+        <div class="dish-node" data-cat="solido">
+            <div class="dish-index">// 003</div>
+            <div>
+                <h3 class="dish-title">Fósil de Pulpo Hidrolizado</h3>
+                <p class="dish-desc">Tentáculo de pulpo cocido a baja temperatura, prensado y glaseado con una reducción de kimchi negro y ceniza volcánica comestible.</p>
+            </div>
+            <div class="dish-meta">
+                <span class="dish-price">31€</span>
+                <span class="dish-spec">TEXTURA CRUJIENTE</span>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-btn"><-- RETORNAR AL ACCESO PRINCIPAL</a>
+
+    <script>
+        function filterSensory(category, btn) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+
+            const dishes = document.querySelectorAll('.dish-node');
+            dishes.forEach(dish => {
+                if(category === 'all' || dish.getAttribute('data-cat') === category) {
+                    dish.style.display = 'grid';
+                } else {
+                    dish.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIZEN // LAB GASTRONÓMICO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a090b; /* Oscuridad orgánica */
+            --bg-surface: #121014;
+            --glass-bg: rgba(25, 22, 28, 0.65);
+            --neon-glow: #df1b57; /* Magenta orquídea eléctrica */
+            --gold-accent: #e5c158; /* Oro líquido sutil */
+            --text-light: #f3f2f5;
+            --text-muted: #8b8693;
+            --border-glass: rgba(223, 27, 87, 0.15);
+            --font-display: 'Cinzel', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- BACKGROUND KINETIC AURORA --- */
+        .aurora-bg {
+            position: fixed;
+            top: -20%; left: -20%; width: 140%; height: 140%;
+            background: radial-gradient(circle at 70% 30%, rgba(223, 27, 87, 0.12) 0%, transparent 45%),
+                        radial-gradient(circle at 20% 80%, rgba(229, 193, 88, 0.08) 0%, transparent 50%);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulseGlow 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(4%, 3%) scale(1.05); }
+        }
+
+        /* --- HERO SPLIT ASIMÉTRICO --- */
+        .hero-section {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 6rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--neon-glow);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tagline::before {
+            content: ''; width: 20px; height: 1px; background: var(--neon-glow);
+        }
+
+        .main-title {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(135deg, #fff 30%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 520px;
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+
+        /* --- INTERACTIVE ACTION ZONE --- */
+        .cta-group {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .btn-cyber {
+            position: relative;
+            padding: 1.3rem 3rem;
+            background: transparent;
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-decoration: none;
+            border: 1px solid var(--neon-glow);
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .btn-cyber::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(223, 27, 87, 0.4), transparent);
+            transition: all 0.6s;
+        }
+
+        .btn-cyber:hover::before { left: 100%; }
+        
+        .btn-cyber:hover {
+            background: var(--neon-glow);
+            box-shadow: 0 0 35px rgba(223, 27, 87, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--gold-accent);
+            padding-bottom: 4px;
+            transition: color 0.3s;
+        }
+
+        .btn-secondary:hover { color: var(--gold-accent); }
+
+        /* --- PANEL DE RESERVAS INTELIGENTE EN TIEMPO REAL --- */
+        .hero-visual {
+            background: rgba(10, 9, 11, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            position: relative;
+        }
+
+        .interactive-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-glass);
+            backdrop-filter: blur(30px);
+            padding: 3rem;
+            border-radius: 4px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .guest-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .guest-btn {
+            background: #1b1820;
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-light);
+            padding: 0.8rem;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .guest-btn.active, .guest-btn:hover {
+            border-color: var(--gold-accent);
+            color: var(--gold-accent);
+            background: rgba(229, 193, 88, 0.05);
+        }
+
+        .experience-meter {
+            margin-top: 2rem;
+            background: #1b1820;
+            padding: 1.5rem;
+            border-left: 3px solid var(--neon-glow);
+        }
+
+        .meter-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- MARCA / LOGO --- */
+        .navbar {
+            position: absolute;
+            top: 2.5rem; left: 6rem; right: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+        .logo span { color: var(--neon-glow); }
+
+        /* RESPONSIVE LAYOUT */
+        @media (max-width: 1100px) {
+            .hero-section { grid-template-columns: 1fr; }
+            .hero-content { padding: 8rem 2rem 4rem 2rem; border-right: none; }
+            .hero-visual { padding: 2rem; }
+            .main-title { font-size: 3.5rem; }
+            .navbar { left: 2rem; right: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora-bg"></div>
+
+    <nav class="navbar">
+        <a href="#" class="logo">KAIZEN<span>.</span></a>
+        <div style="font-size: 0.7rem; letter-spacing: 2px; color: var(--text-muted); font-weight: 700;">[ TOKIO // MADRID ]</div>
+    </nav>
+
+    <main class="hero-section">
+        
+        <!-- BLOQUE DE TEXTO E INTRODUCCIÓN -->
+        <div class="hero-content">
+            <span class="tagline">Gastro-Anarquía de Vanguardia</span>
+            <h1 class="main-title">Materia <br>Mutada.</h1>
+            <p class="hero-desc">
+                Desafiamos la percepción del sabor. Técnicas moleculares ancestrales colisionan con ingredientes modificados bajo texturas extremas. No alimentamos cuerpos; hackeamos sentidos.
+            </p>
+
+            <div class="cta-group">
+                <a href="carta.html" class="btn-cyber">Ver la Carta Líquida</a>
+                <a href="#experiencia" class="btn-secondary">El Manifiesto</a>
+            </div>
+        </div>
+
+        <!-- BLOQUE INTERACTIVO DE RESERVA EN TIEMPO REAL -->
+        <div class="hero-visual">
+            <div class="interactive-card">
+                <div class="card-title">
+                    <span>ASIGNACIÓN</span>
+                    <span style="color: var(--gold-accent); font-size: 0.8rem; font-family: var(--font-sans);">[ PASO 01 ]</span>
+                </div>
+                
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1rem; text-transform: uppercase;">Seleccione Comensales:</p>
+                <div class="guest-selector">
+                    <button class="guest-btn active" onclick="updateEngine(1, this)">01</button>
+                    <button class="guest-btn" onclick="updateEngine(2, this)">02</button>
+                    <button class="guest-btn" onclick="updateEngine(4, this)">04</button>
+                    <button class="guest-btn" onclick="updateEngine(6, this)">06</button>
+                </div>
+
+                <div class="experience-meter">
+                    <span class="meter-label">Maridaje Molecular Sugerido</span>
+                    <span id="maridaje-text" style="font-size: 0.9rem; font-weight: 700; color: var(--gold-accent);">Cápsulas de Sake Criogénico + Umami Esencial</span>
+                </div>
+
+                <div class="experience-meter" style="border-left-color: var(--gold-accent); margin-top: 1rem;">
+                    <span class="meter-label">Impacto Sensorial Estimado</span>
+                    <span id="impacto-text" style="font-size: 0.9rem; font-weight: 700;">94.2% Neuro-Estimulación</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Motor interactivo de cálculo de experiencia en tiempo real
+        function updateEngine(guests, element) {
+            // Alternar clases activas de los botones
+            document.querySelectorAll('.guest-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+
+            const maridajeDisplay = document.getElementById('maridaje-text');
+            const impactoDisplay = document.getElementById('impacto-text');
+
+            // Cambio reactivo de datos gastronómicos simulados
+            if(guests === 1) {
+                maridajeDisplay.innerText = "Cápsulas de Sake Criogénico + Umami Esencial";
+                impactoDisplay.innerText = "94.2% Neuro-Estimulación";
+            } else if (guests === 2) {
+                maridajeDisplay.innerText = "Menú Isótopo Completo + Destilados Botánicos";
+                impactoDisplay.innerText = "98.7% Sincronía Quántica";
+            } else if (guests === 4) {
+                maridajeDisplay.innerText = "Mesa de Ensayos Líquidos Completa + Esencias de Humo";
+                impactoDisplay.innerText = "91.0% Experiencia Colectiva";
+            } else {
+                maridajeDisplay.innerText = "Inmersión Macroscópica de Raíces Secas y Fermentos";
+                impactoDisplay.innerText = "88.4% Impacto Macrogástrico";
+            }
+        }
+    </script>
+</body>
+</html>
